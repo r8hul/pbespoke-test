@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://r8hul.github.io/pbespoke-test/</loc>
-  </url>
+  <url><loc>https://r8hul.github.io/pbespoke-test/</loc></url>
+  <url><loc>https://r8hul.github.io/pbespoke-test/bespoke-suits-bangkok/</loc></url>
+  <url><loc>https://r8hul.github.io/pbespoke-test/custom-shirts-bangkok/</loc></url>
+  <url><loc>https://r8hul.github.io/pbespoke-test/tuxedos-formalwear-bangkok/</loc></url>
+  <url><loc>https://r8hul.github.io/pbespoke-test/tailoring-fabrics-bangkok/</loc></url>
 </urlset>
