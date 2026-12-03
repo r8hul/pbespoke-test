@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://r8hul.github.io/pbespoke-test/sitemap.xml
