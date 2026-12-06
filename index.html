@@ -166,6 +166,15 @@ section{padding:100px 0}.intro{display:flex;justify-content:space-between;align-
   .photo-caption strong{font-size:15px}
   .contact-float a{width:43px;height:43px;min-height:43px}
 }
+
+/* Progressive image grids: phone only */
+@media(max-width:600px){
+  .mobile-progressive-item{display:none!important}
+  .mobile-progressive-item.mobile-progressive-visible{display:block!important}
+  .mobile-progressive-toggle{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:14px 0 0;padding:11px 16px;border:1px solid var(--line);background:#151719;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+  .mobile-progressive-toggle:active{background:#202226}
+}
+@media(min-width:601px){.mobile-progressive-toggle{display:none!important}}
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -421,4 +430,69 @@ if(contactForm){
     <span>Directions</span>
   </a>
 </nav>
+
+<script>
+/* On phones, reveal image galleries one row at a time. Desktop remains unchanged. */
+(function(){
+  const mobileQuery=window.matchMedia('(max-width: 600px)');
+  const gridSelectors=[
+    {selector:'#collectionGrid',columns:2,label:'View more pieces'},
+    {selector:'.suit-gallery-grid',columns:3,label:'View more suits'},
+    {selector:'.swatch-grid[data-fabric-group]',columns:3,label:'View more fabrics'},
+    {selector:'.finder-client-work-grid',columns:2,label:'View more commissions'}
+  ];
+  function setupGrid(grid,columns,label){
+    if(grid.dataset.progressiveReady==='true')return;
+    grid.dataset.progressiveReady='true';
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='mobile-progressive-toggle';
+    button.setAttribute('aria-expanded','false');
+    const parent=grid.parentElement;
+    parent.insertBefore(button,grid.nextSibling);
+    let shown=columns;
+    function update(){
+      const items=Array.from(grid.children).filter(el=>!el.hidden);
+      if(!mobileQuery.matches){
+        items.forEach(el=>{el.classList.remove('mobile-progressive-item','mobile-progressive-visible')});
+        button.hidden=true;
+        return;
+      }
+      items.forEach((el,index)=>{
+        el.classList.add('mobile-progressive-item');
+        el.classList.toggle('mobile-progressive-visible',index<shown);
+      });
+      button.hidden=items.length<=columns;
+      button.textContent=shown>=items.length?'Show fewer':label;
+      button.setAttribute('aria-expanded',shown>=items.length?'true':'false');
+    }
+    button.addEventListener('click',()=>{
+      const items=Array.from(grid.children).filter(el=>!el.hidden);
+      if(shown>=items.length)shown=columns;
+      else shown=Math.min(items.length,shown+columns);
+      update();
+      if(shown===columns)grid.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    grid.addEventListener('click',()=>{});
+    update();
+    grid._refreshProgressive=()=>{shown=columns;update()};
+  }
+  function init(){
+    gridSelectors.forEach(config=>{
+      document.querySelectorAll(config.selector).forEach(grid=>setupGrid(grid,config.columns,config.label));
+    });
+  }
+  init();
+  document.querySelectorAll('.gallery-filters').forEach(filters=>{
+    filters.addEventListener('click',()=>window.setTimeout(()=>{
+      const grid=document.querySelector('#collectionGrid');
+      if(grid&&grid._refreshProgressive)grid._refreshProgressive();
+    },0));
+  });
+  if(mobileQuery.addEventListener)mobileQuery.addEventListener('change',init);
+  else mobileQuery.addListener(init);
+  const observer=new MutationObserver(init);
+  observer.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
