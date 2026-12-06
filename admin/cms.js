@@ -1,5 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const sb=createClient('https://daqqwztbfeflhjlymbvq.supabase.co','sb_publishable_VYcb089r6bFqd3YCfzKjyw_57RlXyLJ',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const sb=createClient('https://daqqwztbfeflhjlymbvq.supabase.co','sb_publishable_VYcb089r6bFqd3YCfzKjyw_57RlXyLJ',{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let user=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
