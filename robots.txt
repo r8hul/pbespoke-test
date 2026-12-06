@@ -1,4 +1,13 @@
+# Public pages are available to search crawlers.
 User-agent: *
+Allow: /
+
+# Explicitly allow Google Search crawling.
+User-agent: Googlebot
+Allow: /
+
+# Allow ChatGPT Search discovery.
+User-agent: OAI-SearchBot
 Allow: /
 
 Sitemap: https://r8hul.github.io/pbespoke-test/sitemap.xml
