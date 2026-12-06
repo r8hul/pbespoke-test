@@ -244,8 +244,8 @@ document.getElementById('message').value='I am interested in exploring '+occasio
 // Reveal-on-scroll, with fallback for browsers without IntersectionObserver.
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('section:not(.hero)').forEach(el=>{el.classList.add('reveal');observer.observe(el)})}
 document.getElementById('year').textContent=new Date().getFullYear();
-// Send enquiries through FormSubmit (GitHub Pages has no server-side form handler).
-// The HTML action/method provide a standard submission fallback if JavaScript is unavailable.
+// Submit the website form to FormSubmit and open an immediate WhatsApp route.
+// GitHub Pages is static, so the email submission still relies on the external form service.
 const contactForm=document.getElementById('contactForm');
 if(contactForm){
   contactForm.addEventListener('submit',async e=>{
@@ -258,10 +258,26 @@ if(contactForm){
       return;
     }
     if(button.disabled)return;
+
+    const payload=Object.fromEntries(new FormData(contactForm).entries());
+    const whatsappMessage=[
+      'Hello PBespoke, I would like to make an enquiry.',
+      '',
+      'Name: '+payload.name,
+      'Email: '+payload.email,
+      'Phone / WhatsApp: '+(payload.phone||'Not provided'),
+      'Interested in: '+(payload.interest||'Not specified'),
+      'Message: '+(payload.message||'No additional details')
+    ].join('\n');
+
+    // Open WhatsApp directly from the submit gesture so browsers do not block it.
+    const whatsappTab=window.open('https://wa.me/66950011764?text='+encodeURIComponent(whatsappMessage),'_blank');
+    if(whatsappTab)whatsappTab.opener=null;
+
     button.disabled=true;
     button.setAttribute('aria-busy','true');
-    button.textContent='Sending…';
-    note.textContent='Submitting your enquiry securely…';
+    button.textContent='Submitting…';
+    note.textContent='Your enquiry form is being submitted. WhatsApp has also opened with your details ready to send.';
 
     const controller=new AbortController();
     let timedOut=false;
@@ -271,7 +287,6 @@ if(contactForm){
     },15000);
 
     try{
-      const payload=Object.fromEntries(new FormData(contactForm).entries());
       payload._subject='New PBespoke website enquiry — '+payload.name;
       payload._replyto=payload.email;
       const response=await fetch('https://formsubmit.co/ajax/rahuljaswani183@gmail.com',{
@@ -288,15 +303,13 @@ if(contactForm){
       if(!response.ok||String(result.success)!=='true'){
         throw new Error(result.message||'The enquiry service could not accept this submission.');
       }
-      note.textContent='Thank you — your enquiry has been submitted. Our team will be in touch soon.';
+      note.textContent='Your website enquiry has been submitted. Please tap Send in the WhatsApp chat as well so our team can respond to you directly.';
       contactForm.reset();
     }catch(error){
       if(timedOut){
-        note.innerHTML='The submission is taking longer than expected. Please send your enquiry directly via <a href="https://wa.me/66950011764" target="_blank" rel="noopener noreferrer">WhatsApp</a> so we don’t miss you.';
-      }else if(error.name==='AbortError'){
-        note.innerHTML='The submission was interrupted. Please try again or contact us via <a href="https://wa.me/66950011764" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+        note.textContent='Your WhatsApp message is ready. Please tap Send there so our team receives your enquiry; the email submission timed out.';
       }else{
-        note.innerHTML='We couldn’t confirm your submission. Please try again or contact us via <a href="https://wa.me/66950011764" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+        note.textContent='Your WhatsApp message is ready. Please tap Send there so our team receives your enquiry; the email submission could not be confirmed.';
       }
     }finally{
       window.clearTimeout(timeoutId);
