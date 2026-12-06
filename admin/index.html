@@ -12,10 +12,14 @@
 @media(max-width:950px){.composer{grid-template-columns:1fr}}
 @media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.content{padding:24px}.shell{grid-template-columns:210px 1fr}}
 @media(max-width:650px){.shell{grid-template-columns:1fr}.side{display:none}.top{padding:0 18px}.content{padding:20px 16px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:33px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:26px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.table{min-width:520px}.tablewrap{overflow:auto}.profile span{display:none}}
+
+.authgate{position:fixed;inset:0;z-index:99;background:#0b0c0e;display:grid;place-items:center;padding:24px}.authbox{width:min(420px,100%);background:#121416;border:1px solid #39342c;border-radius:10px;padding:30px}.authbox h1{font:32px Georgia,serif;font-weight:400;margin:8px 0 10px}.authbox p{color:#a7a196;line-height:1.6;font-size:12px}.authbox label{display:block;color:#a7a196;font-size:11px;margin:17px 0 7px}.authbox input{width:100%;background:#0d0f10;border:1px solid #393733;border-radius:5px;padding:12px;color:#f2eee6}.authbox button{width:100%;margin-top:18px}.autherror{color:#d98c82;font-size:12px;min-height:18px;margin-top:12px}.authhint{font-size:10px!important;margin-top:20px}
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="authgate" id="authGate"><form class="authbox" id="loginForm"><div class="eyebrow">P BESPOKE · PRIVATE ADMIN</div><h1>Administrator sign in</h1><p>Sign in with your authorised account to access the management workspace.</p><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="btn" id="loginButton" type="submit">Sign in securely</button><div class="autherror" id="authError" role="alert"></div><p class="authhint">Access is restricted by Supabase authentication and database policies. There is no public sign-up.</p></form></div>
+
+<div class="shell" id="adminShell" style="display:none">
 <aside class="side">
   <div class="brand"><strong>P BESPOKE</strong><span>BANGKOK · ADMIN</span></div>
   <div class="navlabel">Workspace</div>
@@ -40,7 +44,7 @@
   <div class="sidefoot">Preview environment<br>Not connected to live business data</div>
 </aside>
 <main class="main">
-<header class="top"><div class="crumb">P Bespoke <span class="muted">/</span> <span id="crumb">Overview</span></div><div class="profile"><div class="avatar">PB</div><span>Administrator preview</span></div></header>
+<header class="top"><div class="crumb">P Bespoke <span class="muted">/</span> <span id="crumb">Overview</span></div><div class="profile"><div class="avatar">PB</div><span id="signedInLabel">Administrator</span><button class="btn ghost" id="signOutButton" type="button">Sign out</button></div></header>
 <div class="content">
 <section class="section active" id="overview">
   <div class="heading"><div><div class="eyebrow">Control centre</div><h1>Good afternoon.</h1><p class="sub">A clear view of your website and customer activity.</p></div><span class="status">PREVIEW · BACKEND NOT CONNECTED</span></div>
@@ -114,6 +118,16 @@
 </div>
 </main>
 </div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://daqqwztbfeflhjlymbvq.supabase.co','sb_publishable_VYcb089r6bFqd3YCfzKjyw_57RlXyLJ',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const gate=document.getElementById('authGate'),shell=document.getElementById('adminShell'),loginForm=document.getElementById('loginForm'),authError=document.getElementById('authError'),loginButton=document.getElementById('loginButton');
+async function showAdmin(session){if(!session){gate.hidden=false;shell.style.display='none';return;}const {error}=await supabase.from('content_items').select('id').limit(1);if(error){await supabase.auth.signOut();authError.textContent='This account is not authorised for the admin workspace. Contact the owner.';gate.hidden=false;shell.style.display='none';return;}gate.hidden=true;shell.style.display='grid';document.getElementById('signedInLabel').textContent=session.user.email||'Administrator';}
+loginForm.addEventListener('submit',async e=>{e.preventDefault();authError.textContent='';loginButton.disabled=true;loginButton.textContent='Signing in…';const {data,error}=await supabase.auth.signInWithPassword({email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPassword').value});loginButton.disabled=false;loginButton.textContent='Sign in securely';if(error){authError.textContent='Sign-in failed. Check your email and password, then try again.';return;}await showAdmin(data.session);});
+document.getElementById('signOutButton').addEventListener('click',async()=>{await supabase.auth.signOut();await showAdmin(null);});
+supabase.auth.onAuthStateChange((_event,session)=>{showAdmin(session);});
+const {data:{session:initialSession}}=await supabase.auth.getSession();await showAdmin(initialSession);
+</script>
 <script>
 const buttons=[...document.querySelectorAll('[data-page]')],sections=[...document.querySelectorAll('.section')],crumb=document.getElementById('crumb');
 buttons.forEach(button=>button.addEventListener('click',()=>{const page=button.dataset.page;buttons.forEach(b=>b.classList.toggle('active',b===button));sections.forEach(s=>s.classList.toggle('active',s.id===page));crumb.textContent=button.textContent.trim();window.scrollTo({top:0,behavior:'smooth'});}));
