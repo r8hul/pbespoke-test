@@ -70,6 +70,102 @@ section{padding:100px 0}.intro{display:flex;justify-content:space-between;align-
 .finder-client-work-card span{display:block;padding:10px 12px;color:#d2b47d;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:600px){.finder-client-work-head{display:block}.finder-client-work-head p{margin-top:7px}.finder-client-work-grid{gap:8px}.finder-client-work-card img{height:155px}.finder-client-work-card span{padding:8px;font-size:8px}}
 
+
+/* Phone-only layout refinements */
+@media(max-width:600px){
+  html{scroll-padding-top:74px}
+  .wrap{width:calc(100% - 36px)}
+  section{padding:60px 0}
+  header{height:68px}
+  .nav{width:calc(100% - 28px);gap:12px}
+  .logo{width:88px;height:54px}
+  .menu{width:42px;height:42px;padding:0;display:grid;place-items:center}
+  .navlinks{top:68px;padding:16px 20px 22px;gap:8px}
+  .navlinks a{font-size:11px;padding:8px 0}
+  .hero{height: min(820px, 88svh);min-height:620px;max-height:none;padding:116px 22px 58px}
+  .hero:before{background-position:58% center}
+  .hero-copy{max-width:100%}
+  .hero h1{font-size:clamp(48px,12vw,64px);line-height:1.02;margin:14px 0 18px}
+  .hero p{font-size:14px;line-height:1.65;max-width:440px}
+  .actions{gap:10px;margin-top:24px}
+  .actions .btn{min-height:44px;padding:11px 14px;font-size:9px;letter-spacing:.11em}
+  .micro{margin-top:26px;font-size:8px;line-height:1.6}
+  .brand-head{margin-bottom:16px}
+  .brand-head h2{font-size:27px;line-height:1.12}
+  .intro{margin-bottom:25px}
+  .intro h2,.fabric-intro h2{font-size:clamp(34px,9vw,44px)}
+  .intro p{font-size:13px;line-height:1.65}
+  .collection-grid,.suit-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .photo-card{min-height:0;aspect-ratio:3/4}
+  .photo-caption{left:11px;right:9px;bottom:11px}
+  .photo-caption strong{font-size:17px}
+  .photo-caption small{font-size:8px;letter-spacing:.12em}
+  .gallery-tools{align-items:flex-start}
+  .gallery-filters{gap:6px}
+  .gallery-filter{padding:8px 10px;font-size:9px}
+  .finder-box{padding:18px;gap:20px}
+  .choice-row{gap:7px}
+  .choice{padding:9px 11px;font-size:11px}
+  .finder-results{grid-template-columns:1fr 1fr;gap:9px;padding-top:18px}
+  .suggestion-card img{height:160px}
+  .suggestion-copy{padding:10px}
+  .suggestion-copy h3{font-size:19px}
+  .suggestion-copy p{font-size:11px;line-height:1.5}
+  .finder-foot{align-items:flex-start}
+  .finder-foot .btn{width:100%}
+  .mills-grid,.about-grid,.location-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .mills-grid img,.location-grid img{height:230px}
+  .about-grid{gap:28px}
+  .founder-portrait{max-width:250px}
+  .founder-portrait img{height:270px}
+  .stats{gap:18px 24px;margin:22px 0}
+  .stat strong{font-size:30px}
+  .stat span{font-size:8px}
+  .process-grid{margin-top:30px}
+  .step h3{font-size:23px}
+  .review-panel{grid-template-columns:minmax(0,1fr);padding:18px;gap:18px}
+  .review-panel img{height:180px}
+  .reviews-heading{display:block;margin-bottom:20px}
+  .review-controls{margin-top:16px}
+  .reviews-track{grid-auto-columns:90%;gap:12px}
+  .review-card{padding:17px;min-height:0}
+  .review-card h3{font-size:20px}
+  .reviews-foot{font-size:10px}
+  .contact-form{grid-template-columns:minmax(0,1fr);gap:14px}
+  .contact-form input,.contact-form select,.contact-form textarea{padding:12px;font-size:16px}
+  .contact-form .full{grid-column:1}
+  .footer{padding:34px 0 18px}
+  .footer-grid{grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:24px}
+  .footer-bottom{line-height:1.7}
+  .service-directory{padding:40px 0}
+  .service-directory-grid{grid-template-columns:1fr;gap:8px}
+  .service-directory-grid a{padding:14px}
+  .service-directory-grid span{font-size:20px}
+  .fabric-intro{display:block;margin-bottom:24px}
+  .fabric-intro p{font-size:12px}
+  .fabric-category{margin-top:34px}
+  .fabric-category-head{align-items:flex-start;flex-direction:column;gap:5px}
+  .fabric-category-head h3{font-size:23px}
+  .swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .fabric-lightbox{padding:60px 10px 70px}
+  .fabric-lightbox-image-wrap{height:70svh}
+  .contact-float{right:12px;bottom:14px;gap:9px}
+  .contact-float a{width:46px;height:46px;min-height:46px;padding:0;justify-content:center;border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.42)}
+  .contact-float a span{display:none}
+  .contact-float svg{width:20px;height:20px}
+}
+@media(max-width:380px){
+  .wrap{width:calc(100% - 30px)}
+  .hero{min-height:590px;padding-left:18px;padding-right:18px}
+  .hero h1{font-size:46px}
+  .actions .btn{padding:10px 11px;font-size:8px}
+  .finder-box{padding:14px}
+  .finder-results{grid-template-columns:1fr}
+  .suggestion-card img{height:190px}
+  .brand-head h2{font-size:25px}
+  .photo-caption strong{font-size:15px}
+  .contact-float a{width:43px;height:43px;min-height:43px}
+}
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
