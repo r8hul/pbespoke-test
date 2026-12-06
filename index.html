@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<link rel="dns-prefetch" href="//formsubmit.co"><link rel="preconnect" href="https://formsubmit.co" crossorigin><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bespoke Tailor in Bangkok | PBespoke Bangkok</title>
 <meta name="description" content="Looking for a bespoke tailor in Bangkok? PBespoke creates custom suits, shirts and occasionwear at the Royal Orchid Sheraton Riverside Hotel in Bang Rak. Established 1980.">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://r8hul.github.io/pbespoke-test/">
@@ -271,13 +272,13 @@ if(contactForm){
     },15000);
 
     try{
-      const payload=Object.fromEntries(new FormData(contactForm).entries());
-      payload._subject='New PBespoke website enquiry — '+payload.name;
-      payload._replyto=payload.email;
+      const payload=new URLSearchParams(new FormData(contactForm));
+      payload.set('_subject','New PBespoke website enquiry — '+contactForm.elements.name.value);
+      payload.set('_replyto',contactForm.elements.email.value);
       const response=await fetch('https://formsubmit.co/ajax/rahuljaswani183@gmail.com',{
         method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(payload),
+        headers:{'Accept':'application/json'},
+        body:payload,
         signal:controller.signal
       });
       const raw=await response.text();
