@@ -39,4 +39,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# Fresh deployment trigger after a duplicate-artifact retry failure.
+# Fresh deployment trigger after removing the custom domain to refresh the project Pages site.
