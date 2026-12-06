@@ -155,5 +155,6 @@ byId('refreshPreview').addEventListener('click',updateComposition);
 byId('clearComposer').addEventListener('click',()=>{['eyebrowText','headlineText','bodyText','buttonText','buttonUrl'].forEach(id=>byId(id).value='');upload.value='';if(localImageUrl)URL.revokeObjectURL(localImageUrl);localImageUrl=null;photo.removeAttribute('src');photo.hidden=true;updateComposition();state.textContent='Draft cleared.';});
 updateComposition();
 </script>
+<script type="module" src="./cms.js"></script>
 </body>
 </html>
