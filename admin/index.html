@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PBespoke | Admin Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0c0e;--panel:#121416;--panel2:#191c1f;--line:#2b2925;--gold:#c6a36b;--cream:#f2eee6;--muted:#a7a196;--green:#8fb99b;--red:#d98c82;--blue:#91a9c9;font-family:Inter,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-size:14px}button,input,textarea{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}.side{background:#101214;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column}.brand{padding:5px 12px 27px;border-bottom:1px solid var(--line)}.brand strong{font:25px Georgia,serif;letter-spacing:.06em}.brand span{display:block;color:var(--gold);font-size:9px;letter-spacing:.23em;margin-top:5px}.navlabel{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#79746b;padding:25px 12px 9px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#c7c1b7;text-align:left;padding:11px 12px;border-radius:6px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#242321;color:var(--gold)}.ico{width:18px;text-align:center;color:var(--gold)}.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:18px 12px 0;color:var(--muted);font-size:11px;line-height:1.6}.main{min-width:0}.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#0e1012}.crumb{color:var(--muted);font-size:12px}.profile{display:flex;align-items:center;gap:11px;font-size:12px}.avatar{width:32px;height:32px;border-radius:50%;background:#34302a;color:var(--gold);display:grid;place-items:center}.content{max-width:1450px;margin:auto;padding:34px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}.heading h1{font:40px Georgia,serif;font-weight:400;margin:7px 0}.sub{color:var(--muted);margin:0}.status{border:1px solid #765e3d;background:#2a2218;color:#e2c28e;padding:8px 11px;border-radius:5px;font-size:10px;letter-spacing:.06em}.notice{border:1px solid #705b39;background:#211d16;color:#ddc89f;padding:14px 16px;border-radius:7px;line-height:1.6;margin-bottom:23px}.notice strong{color:#f2dfb8}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px}.stat{padding:18px}.stat label{color:var(--muted);font-size:11px}.stat strong{display:block;font:31px Georgia,serif;margin:9px 0 3px}.stat small{color:var(--muted);font-size:10px}.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);gap:16px}.panel{padding:21px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel h2{font:22px Georgia,serif;font-weight:400;margin:0}.muted{color:var(--muted)}.link{color:var(--gold);font-size:11px}.table{width:100%;border-collapse:collapse;text-align:left}.table th{font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:#8d887f;font-weight:500;padding:10px 8px;border-bottom:1px solid var(--line)}.table td{padding:13px 8px;border-bottom:1px solid #242321;font-size:12px}.table tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;background:#29251e;color:#d8b77d}.pill.green{background:#1d2a22;color:#9bc5a6}.pill.blue{background:#202833;color:#a6bddc}.tasks{display:grid;gap:13px}.task{display:flex;gap:11px;align-items:flex-start}.task i{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:5px;flex:none}.task strong{display:block;font-size:12px;font-weight:500}.task small{display:block;color:var(--muted);margin-top:4px;font-size:10px}.ai{border:1px solid #5a4931;background:linear-gradient(145deg,#1d1a15,#141516);margin-top:16px}.aihead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.spark{width:30px;height:30px;display:grid;place-items:center;background:#3a2d1d;color:var(--gold);border-radius:7px}.ai p{color:#bcb4a8;font-size:12px;line-height:1.6}.prompt{display:flex;gap:8px;margin-top:14px}.prompt input{min-width:0;flex:1;background:#0d0f10;border:1px solid #39342c;border-radius:5px;padding:11px;color:var(--cream)}.btn{border:1px solid var(--gold);background:var(--gold);color:#15120e;padding:10px 14px;border-radius:4px;font-size:11px;font-weight:700}.btn.ghost{background:transparent;color:var(--gold)}.section{display:none}.section.active{display:block}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.field input,.field textarea{width:100%;background:#0d0f10;border:1px solid #393733;border-radius:5px;padding:12px;color:var(--cream)}.field textarea{min-height:110px;resize:vertical}.field.full{grid-column:1/-1}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed #484238;border-radius:7px;line-height:1.7}.footerhint{color:#77736b;font-size:10px;margin-top:22px}.mobilemenu{display:none}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.content{padding:24px}.shell{grid-template-columns:210px 1fr}}
+@media(max-width:650px){.shell{grid-template-columns:1fr}.side{display:none}.top{padding:0 18px}.content{padding:20px 16px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:33px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:26px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.table{min-width:520px}.tablewrap{overflow:auto}.profile span{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="brand"><strong>P BESPOKE</strong><span>BANGKOK · ADMIN</span></div>
+  <div class="navlabel">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">◫</span>Overview</button>
+    <button data-page="content"><span class="ico">▤</span>Website content</button>
+    <button data-page="gallery"><span class="ico">▧</span>Photo gallery</button>
+    <button data-page="services"><span class="ico">◇</span>Services & collections</button>
+  </nav>
+  <div class="navlabel">Business</div>
+  <nav class="nav">
+    <button data-page="enquiries"><span class="ico">✉</span>Customer enquiries</button>
+    <button data-page="appointments"><span class="ico">▦</span>Appointments</button>
+    <button data-page="travel"><span class="ico">⌖</span>Travel schedule</button>
+  </nav>
+  <div class="navlabel">Administration</div>
+  <nav class="nav">
+    <button data-page="ai"><span class="ico">✧</span>AI assistant</button>
+    <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+  </nav>
+  <div class="sidefoot">Preview environment<br>Not connected to live business data</div>
+</aside>
+<main class="main">
+<header class="top"><div class="crumb">P Bespoke <span class="muted">/</span> <span id="crumb">Overview</span></div><div class="profile"><div class="avatar">PB</div><span>Administrator preview</span></div></header>
+<div class="content">
+<section class="section active" id="overview">
+  <div class="heading"><div><div class="eyebrow">Control centre</div><h1>Good afternoon.</h1><p class="sub">A clear view of your website and customer activity.</p></div><span class="status">PREVIEW · BACKEND NOT CONNECTED</span></div>
+  <div class="notice"><strong>Setup preview only.</strong> This dashboard is a visual prototype. It does not have a live login, database, AI connection or publishing permissions yet. No customer data is shown here.</div>
+  <div class="stats">
+    <div class="card stat"><label>New enquiries</label><strong>—</strong><small>Connect enquiry database</small></div>
+    <div class="card stat"><label>Upcoming appointments</label><strong>—</strong><small>Connect booking records</small></div>
+    <div class="card stat"><label>Website content items</label><strong>—</strong><small>Connect content manager</small></div>
+    <div class="card stat"><label>Pending approvals</label><strong>—</strong><small>AI change review queue</small></div>
+  </div>
+  <div class="cols">
+    <div class="panel"><div class="panelhead"><h2>Management areas</h2><span class="muted" style="font-size:10px">Planned modules</span></div>
+      <div class="tablewrap"><table class="table"><thead><tr><th>Area</th><th>Purpose</th><th>Status</th></tr></thead><tbody>
+      <tr><td>Website pages</td><td>Headings, copy and page sections</td><td><span class="pill">Planned</span></td></tr>
+      <tr><td>Photo gallery</td><td>Upload and organise tailoring photos</td><td><span class="pill">Planned</span></td></tr>
+      <tr><td>Services</td><td>Suiting, shirts and formalwear</td><td><span class="pill">Planned</span></td></tr>
+      <tr><td>Enquiries</td><td>Customer messages and follow-ups</td><td><span class="pill">Planned</span></td></tr>
+      <tr><td>Appointments</td><td>Fittings and customer visits</td><td><span class="pill">Planned</span></td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="panel"><div class="panelhead"><h2>Next setup steps</h2></div><div class="tasks">
+      <div class="task"><i></i><div><strong>Secure administrator sign-in</strong><small>Authentication and access permissions</small></div></div>
+      <div class="task"><i></i><div><strong>Connect private data storage</strong><small>Database, image storage and backups</small></div></div>
+      <div class="task"><i></i><div><strong>Connect website content</strong><small>Public site reads approved content</small></div></div>
+      <div class="task"><i></i><div><strong>Enable AI change approvals</strong><small>Draft → review → approve → publish</small></div></div>
+    </div></div>
+  </div>
+  <div class="panel ai"><div class="aihead"><div class="spark">✧</div><div><strong>PB AI assistant</strong><div class="muted" style="font-size:10px">Planned ChatGPT-powered workflow</div></div></div><p>Describe a website change in plain language. The assistant will prepare a draft, explain exactly what it intends to change, and wait for your approval before anything is published.</p><div class="prompt"><input disabled placeholder="AI connection will be enabled after backend setup"><button class="btn" disabled>Prepare</button></div></div>
+  <p class="footerhint">This preview is intentionally disconnected. Do not enter real passwords or customer information.</p>
+</section>
+<section class="section" id="content"><div class="heading"><div><div class="eyebrow">Website management</div><h1>Website content</h1><p class="sub">Manage public-facing copy and page sections.</p></div></div><div class="notice">Content editing will be enabled after the CMS is connected. Changes will be staged for review before publishing.</div><div class="panel"><div class="empty">Homepage · About · Bespoke suits · Custom shirts · Tuxedos · Fabrics · Contact<br><small>Page editor and draft history will appear here.</small></div></div></section>
+<section class="section" id="gallery"><div class="heading"><div><div class="eyebrow">Media library</div><h1>Photo gallery</h1><p class="sub">Organise atelier, fitting and finished-garment photography.</p></div></div><div class="notice">Image uploads and deletion are not active in this preview. The connected version will store images privately until they are approved for public display.</div><div class="panel"><div class="empty">Image library · Collections · Captions · Sort order<br><small>Upload and gallery controls will be connected to secure file storage.</small></div></div></section>
+<section class="section" id="services"><div class="heading"><div><div class="eyebrow">Catalogue</div><h1>Services & collections</h1><p class="sub">Keep tailoring services and promotional details consistent.</p></div></div><div class="panel"><div class="empty">Bespoke suits · Custom shirts · Tuxedos & formalwear · Fabrics<br><small>Service descriptions, starting prices and visibility controls will be managed here.</small></div></div></section>
+<section class="section" id="enquiries"><div class="heading"><div><div class="eyebrow">Customer relationship</div><h1>Customer enquiries</h1><p class="sub">A single place for website leads and follow-ups.</p></div></div><div class="notice">No customer records are connected. When enabled, access will be restricted to authorised staff and protected by database policies.</div><div class="panel"><div class="empty">Enquiry inbox · Customer details · Status · Follow-up notes<br><small>Real customer information will only load after secure sign-in.</small></div></div></section>
+<section class="section" id="appointments"><div class="heading"><div><div class="eyebrow">Scheduling</div><h1>Appointments</h1><p class="sub">Coordinate consultations, measurements and fittings.</p></div></div><div class="panel"><div class="empty">Calendar · Customer · Appointment type · Location · Status<br><small>Booking management will be connected to the private database.</small></div></div></section>
+<section class="section" id="travel"><div class="heading"><div><div class="eyebrow">International visits</div><h1>Travel schedule</h1><p class="sub">Plan market visits and customer appointments by city.</p></div></div><div class="panel"><div class="empty">Country · City · Visit dates · Available slots · Appointment list<br><small>Travel schedule will be managed privately and can optionally feed approved availability to the public site.</small></div></div></section>
+<section class="section" id="ai"><div class="heading"><div><div class="eyebrow">Assisted operations</div><h1>AI assistant</h1><p class="sub">A review-first assistant for website and business administration.</p></div></div><div class="notice"><strong>Not connected to ChatGPT yet.</strong> This panel cannot access this conversation or execute instructions. A separate, authenticated AI integration is required.</div><div class="panel"><h2 style="font:22px Georgia,serif;font-weight:400">Proposed approval workflow</h2><div class="tasks" style="margin-top:20px"><div class="task"><i></i><div><strong>1. You describe the change</strong><small>Example: “Update the homepage banner for our next Malaysia visit.”</small></div></div><div class="task"><i></i><div><strong>2. AI prepares a change proposal</strong><small>It identifies the exact page, copy, images and data it wants to modify.</small></div></div><div class="task"><i></i><div><strong>3. You inspect the proposed changes</strong><small>Before-and-after preview, affected files and a plain-language explanation.</small></div></div><div class="task"><i></i><div><strong>4. You explicitly approve</strong><small>No publishing or customer-data action before approval.</small></div></div><div class="task"><i></i><div><strong>5. The system applies and records it</strong><small>Audit log, rollback path and deployment status.</small></div></div></div></div></section>
+<section class="section" id="settings"><div class="heading"><div><div class="eyebrow">Security & configuration</div><h1>Settings</h1><p class="sub">Control who can access the management system.</p></div></div><div class="panel"><div class="formgrid"><div class="field"><label>Authentication provider</label><input readonly value="To be configured: Supabase Auth"></div><div class="field"><label>Database access</label><input readonly value="Server-side / row-level security"></div><div class="field full"><label>AI integration</label><input readonly value="Separate OpenAI API integration required. No API key is stored in browser code."></div><div class="field full"><label>Publishing policy</label><textarea readonly>AI-generated changes require explicit administrator approval. Sensitive actions require separate confirmation. All actions should be logged.</textarea></div></div></div></section>
+</div>
+</main>
+</div>
+<script>
+const buttons=[...document.querySelectorAll('[data-page]')],sections=[...document.querySelectorAll('.section')],crumb=document.getElementById('crumb');
+buttons.forEach(button=>button.addEventListener('click',()=>{const page=button.dataset.page;buttons.forEach(b=>b.classList.toggle('active',b===button));sections.forEach(s=>s.classList.toggle('active',s.id===page));crumb.textContent=button.textContent.trim();window.scrollTo({top:0,behavior:'smooth'});}));
+</script>
+</body>
+</html>
