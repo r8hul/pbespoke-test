@@ -21,7 +21,7 @@ if(plan){
       inp.value=isShirt?`Shirt swatch ${i+1}`:inp.dataset.suit;im.src=`/assets/img/${isShirt?'shirt':'suit'}-fabric-${n}-260.webp`;im.alt=inp.value})}
     $('#lapels').hidden=isShirt;$('#cLapT').hidden=$('#cLap').hidden=$('#cardDraw').hidden=isShirt;
     const k=$$('.cloth input',plan).findIndex(x=>x.checked)+1;
-    const cid=`${isShirt?'shirt':'suit'}-${String(k).padStart(2,'0')}`;bench.style.backgroundImage=`url(/assets/img/weave-${cid}.webp)`;if(ready&&window.PBcloth?.[0]!==cid)window.PBset(cid);
+    const cid=`${isShirt?'shirt':'suit'}-${String(k).padStart(2,'0')}`;bench.style.backgroundImage=`url(/assets/img/weave-${cid}.webp)`;
     $('#cWho').textContent=el.who.value.trim()||'Your name';$('#cWant').textContent=el.want.value;$('#cCloth').textContent=el.cloth.value;$('#cLap').textContent=el.lapel.value;
     $('#cardDraw').replaceChildren($('.lapel:has(:checked) svg',plan).cloneNode(true));
   };
@@ -43,12 +43,8 @@ if(plan){
     else go.href=WA+encodeURIComponent(`Hello PBespoke, I'm in Bangkok from ${nice(a)} to ${nice(b)} and I'm interested in: ${el.want.value}. Can you make it in that time, and what would it cost?`);
   };
   plan.addEventListener('input',draw);plan.addEventListener('submit',e=>{e.preventDefault();window.open(go.href,'_blank','noopener')});
-  if(bench)document.addEventListener('cloth',e=>{const m=/^suit-(\d+)$/.exec(e.detail[0]);if(!m||el.want.value==='Shirts')return;const i=$$('.cloth input',plan)[+m[1]-1];if(i&&!i.checked){i.checked=true;draw()}});
-  if(bench){const m=/^suit-(\d+)$/.exec(window.PBcloth?.[0]||'');const i=m&&$$('.cloth input',plan)[+m[1]-1];if(i)i.checked=true}
   draw();ready=true;
 }
-// Client wall
-const more=$('#wallMore');if(more)more.addEventListener('click',()=>{const all=$('.wall').classList.toggle('all');more.textContent=all?'Show fewer':more.dataset.label;more.setAttribute('aria-expanded',all);if(!all)$('#our-suits').scrollIntoView()});
 // Style finder
 const F=window.PB_LOOKS;
 if(F){let o='Business',m='Classic';const out=$('#looks');
@@ -69,12 +65,23 @@ $('.prev',dlg).onclick=()=>at(i-1);$('.next',dlg).onclick=()=>at(i+1);$('.close'
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')at(i-1);if(e.key==='ArrowRight')at(i+1)});
 let x0;dlg.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});dlg.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)at(i+(d<0?1:-1))})}
 // Reviews
-const rv=$('.rv');if(rv)$$('.arrows button').forEach((b,k)=>b.addEventListener('click',()=>rv.scrollBy({left:(k?1:-1)*rv.firstElementChild.offsetWidth,behavior:'smooth'})));
-// Re-cloth the site
-$$('[data-cloth]').forEach(b=>b.addEventListener('click',()=>{window.PBset(b.dataset.cloth);const n=$('#clothName');if(n)n.textContent=b.dataset.name;const w=$('#wearing');if(w)w.textContent=b.dataset.name}));
-$$('[data-cloth]').forEach(b=>{if(b.dataset.cloth===window.PBcloth?.[0]){b.setAttribute('aria-pressed',true);const n=$('#clothName');if(n)n.textContent=b.dataset.name}});
-// Header turns solid once the cloth has scrolled away
-const top=$('.top'),hero=$('.stage');if(top&&hero)new IntersectionObserver(e=>top.classList.toggle('clear',e[0].isIntersecting),{rootMargin:'-92px 0px 0px 0px'}).observe(hero);
+const rv=$('.rv');if(rv)$$('.reviews .arrows button').forEach((b,k)=>b.addEventListener('click',()=>rv.scrollBy({left:(k?1:-1)*rv.firstElementChild.offsetWidth,behavior:'smooth'})));
+// Walk into the shop: the window grows until you are through it
+const walk=$('#walk'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(walk&&!calm){walk.classList.add('go');const front=$('#front'),inside=$('#inside'),s1=$('#s1'),s2=$('#s2'),stage=$('.stage',walk),top=$('.top');
+const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));let q=false;
+const run=()=>{q=false;const p=cl(-walk.getBoundingClientRect().top,0,walk.offsetHeight-stage.offsetHeight),z=p*p*(3-2*p);
+front.style.transform=`scale(${1+z*4.2})`;front.style.opacity=1-cl(p,.42,.72);inside.style.opacity=cl(p,.3,.62);inside.style.transform=`scale(${1.22-.22*cl(p,.3,1)})`;
+const a=1-cl(p,.04,.26),b=cl(p,.62,.82);s1.style.opacity=a;s1.style.transform=`translateY(${-60*(1-a)}px)`;s1.inert=a<.4;s2.style.opacity=b;s2.style.transform=`translateY(${28*(1-b)}px)`;
+top.classList.toggle('clear',walk.getBoundingClientRect().bottom>92)};
+const ask=()=>{if(!q){q=true;requestAnimationFrame(run)}};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);run()}
+// Tuxedo film: plays only while it is on screen
+const film=$('#film');if(film){const b=$('#filmBtn');let held=calm;const lab=()=>{b.textContent=film.paused?'Play':'Pause'};film.addEventListener('play',lab);film.addEventListener('pause',lab);lab();
+b.onclick=()=>{held=!film.paused;held?film.pause():film.play().catch(()=>{})};new IntersectionObserver(e=>{e[0].isIntersecting&&!held?film.play().catch(()=>{}):film.pause()},{threshold:.35}).observe(film)}
+// Phone contact bar waits until you have started reading
+const bar=$('.bar');if(bar){const f=()=>bar.classList.toggle('off',scrollY<(walk?walk.offsetHeight-innerHeight*.6:260));addEventListener('scroll',f,{passive:true});f()}
+// Links to the email form open it
+const mail=$('#contact');if(mail){const f=()=>{if(location.hash==='#contact')mail.open=true};addEventListener('hashchange',f);f()}
 // Rail arrows
 $$('[data-rail]').forEach(b=>b.addEventListener('click',()=>$('.rail').scrollBy({left:+b.dataset.rail*$('.rail').clientWidth*.7,behavior:'smooth'})));
 // Enquiry form
