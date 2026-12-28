@@ -206,3 +206,14 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 .tryrail{display:block;margin-top:clamp(30px,5vh,64px)}.tryrail img{display:block;width:110vw;max-width:none;height:auto;margin-left:-5vw;margin-bottom:-4vw}
 @media(max-width:760px){.tryband .wrap{grid-template-columns:1fr;gap:18px}.tryrail img{width:250vw;margin-left:-62vw}}
 @media(max-width:1180px){.nav:not(.open) a[href="/try-on/"]{white-space:nowrap}}
+.write{background:#171314}.write .split{align-items:start}.write .facts{margin-bottom:0}.form-note{margin:12px 0 0}.form-note:empty{display:none}.form label small{font-size:.9em;color:var(--dim)}.write h2+.lead{max-width:36ch}
+.grs.few>:nth-child(n+7){display:none}
+@media(max-width:760px){.film,.times{display:none}.band{padding-block:52px}.write .form{grid-template-columns:1fr 1fr;gap:14px}.write .form>div:nth-of-type(1),.write .form>div:nth-of-type(2){grid-column:1/-1}.write textarea{min-height:96px}
+.walk .stage{height:min(78svh,620px);min-height:0}.map{height:230px}#location{gap:20px}#location .facts{margin:18px 0 0;gap:9px 14px;font-size:16px}#location .facts>:nth-child(-n+4){display:none}
+#about img{aspect-ratio:5/4;object-fit:cover;object-position:50% 22%;height:auto}#questions{padding-top:0}
+.foot{padding-block:40px 92px}.foot .cols{gap:22px 20px}.foot li a{padding:4px 0;font-size:15px}.foot small{margin-top:22px}}
+.foot details,.foot summary{all:revert}.foot summary{list-style:none;display:block;font-weight:600;margin-bottom:10px;pointer-events:none}.foot summary::-webkit-details-marker{display:none}
+@media(max-width:760px){.band{padding-block:46px}.tryband{padding-top:46px}
+.foot details{grid-column:1/-1;border-top:1px solid var(--line);margin:0 0 -22px}.foot details:nth-of-type(2){border-bottom:1px solid var(--line);margin-bottom:0}.foot summary{pointer-events:auto;cursor:pointer;margin:0;padding:14px 0;position:relative}.foot summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:24px;font-weight:400}.foot details[open] summary::after{content:"–"}.foot details ul{padding-bottom:14px;columns:2}
+.walk .stage.stage{height:auto;min-height:0;display:flex;flex-direction:column}.walk .inside,.walk .s2,.walk .s1-foot{display:none}.walk .s1.s1{position:static;order:-1;height:auto;min-height:0;padding-block:40px 18px}.walk .s1 h2{font-size:clamp(34px,10vw,50px)}.walk .front.front{position:static;height:auto}.walk .front img{position:static;width:100%;height:290px;object-fit:cover;object-position:50% 72%}
+#location{padding-top:46px}#about{padding-bottom:20px}#questions summary{padding-block:15px}.pan.pan{height:min(66svh,560px)}.map{height:200px}}

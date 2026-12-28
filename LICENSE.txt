@@ -1,0 +1,12 @@
+Copyright (c) 2024-2026 PBespoke Bangkok. All rights reserved.
+
+The photographs, text, design, garment images and code in this repository and on
+https://pbespoke.com are the property of PBespoke Bangkok. They are published here only
+so the website can be served. No permission is given to copy, reuse, republish, modify
+or host any part of them, in whole or in part, without written permission.
+
+To ask for permission or report a copy: info@pbespoke.com
+
+Third-party parts keep their own licences: MediaPipe in assets/pose and assets/face
+(Apache 2.0), and the fonts in assets/fonts (SIL Open Font License). Brand names and logos of cloth
+makers belong to their owners.
