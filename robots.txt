@@ -10,4 +10,4 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-Sitemap: https://r8hul.github.io/pbespoke-test/sitemap.xml
+Sitemap: https://pbespoke.com/sitemap.xml
