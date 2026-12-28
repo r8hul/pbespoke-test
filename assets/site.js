@@ -14,14 +14,14 @@ if(plan){
   const read=v=>{const[a,b,c]=v.split('-').map(Number);return new Date(a,b-1,c)};
   const nice=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   const now=new Date();from.min=iso(now);from.value=iso(add(now,1));to.value=iso(add(now,5));
-  const el=plan.elements,bench=$('#bench');let shirts=false;
+  const el=plan.elements,bench=$('#bench');let shirts=false,ready=false;
   const card=()=>{ // fills in the order card on the homepage
     const isShirt=el.want.value==='Shirts';
     if(isShirt!==shirts){shirts=isShirt;$$('.cloth',plan).forEach((l,i)=>{const inp=$('input',l),im=$('img',l),n=String(i+1).padStart(2,'0');inp.dataset.suit??=inp.value;
       inp.value=isShirt?`Shirt swatch ${i+1}`:inp.dataset.suit;im.src=`/assets/img/${isShirt?'shirt':'suit'}-fabric-${n}-260.webp`;im.alt=inp.value})}
     $('#lapels').hidden=isShirt;$('#cLapT').hidden=$('#cLap').hidden=$('#cardDraw').hidden=isShirt;
     const k=$$('.cloth input',plan).findIndex(x=>x.checked)+1;
-    bench.style.backgroundImage=`url(/assets/${isShirt?'shirt':'suit'}-fabric-${String(k).padStart(2,'0')}.webp)`;
+    const cid=`${isShirt?'shirt':'suit'}-${String(k).padStart(2,'0')}`;bench.style.backgroundImage=`url(/assets/img/weave-${cid}.webp)`;if(ready&&window.PBcloth?.[0]!==cid)window.PBset(cid);
     $('#cWho').textContent=el.who.value.trim()||'Your name';$('#cWant').textContent=el.want.value;$('#cCloth').textContent=el.cloth.value;$('#cLap').textContent=el.lapel.value;
     $('#cardDraw').replaceChildren($('.lapel:has(:checked) svg',plan).cloneNode(true));
   };
@@ -42,7 +42,10 @@ if(plan){
     if(bench){const w=el.who.value.trim(),s=el.want.value==='Shirts';go.href=WA+encodeURIComponent(`Hello PBespoke, here is my order card.\n${w?`Name: ${w}\n`:''}Garment: ${el.want.value}\nCloth: ${el.cloth.value}\n${s?'':`Lapel: ${el.lapel.value}\n`}In Bangkok: ${nice(a)} to ${nice(b)}\nCan you make it in that time, and what would it cost?`)}
     else go.href=WA+encodeURIComponent(`Hello PBespoke, I'm in Bangkok from ${nice(a)} to ${nice(b)} and I'm interested in: ${el.want.value}. Can you make it in that time, and what would it cost?`);
   };
-  plan.addEventListener('input',draw);plan.addEventListener('submit',e=>{e.preventDefault();window.open(go.href,'_blank','noopener')});draw();
+  plan.addEventListener('input',draw);plan.addEventListener('submit',e=>{e.preventDefault();window.open(go.href,'_blank','noopener')});
+  if(bench)document.addEventListener('cloth',e=>{const m=/^suit-(\d+)$/.exec(e.detail[0]);if(!m||el.want.value==='Shirts')return;const i=$$('.cloth input',plan)[+m[1]-1];if(i&&!i.checked){i.checked=true;draw()}});
+  if(bench){const m=/^suit-(\d+)$/.exec(window.PBcloth?.[0]||'');const i=m&&$$('.cloth input',plan)[+m[1]-1];if(i)i.checked=true}
+  draw();ready=true;
 }
 // Client wall
 const more=$('#wallMore');if(more)more.addEventListener('click',()=>{const all=$('.wall').classList.toggle('all');more.textContent=all?'Show fewer':more.dataset.label;more.setAttribute('aria-expanded',all);if(!all)$('#our-suits').scrollIntoView()});
@@ -66,7 +69,14 @@ $('.prev',dlg).onclick=()=>at(i-1);$('.next',dlg).onclick=()=>at(i+1);$('.close'
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')at(i-1);if(e.key==='ArrowRight')at(i+1)});
 let x0;dlg.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});dlg.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)at(i+(d<0?1:-1))})}
 // Reviews
-const rv=$('.rv');if(rv)$$('.arrows button').forEach((b,k)=>b.addEventListener('click',()=>rv.scrollBy({left:(k?1:-1)*(rv.firstElementChild.offsetWidth+18),behavior:'smooth'})));
+const rv=$('.rv');if(rv)$$('.arrows button').forEach((b,k)=>b.addEventListener('click',()=>rv.scrollBy({left:(k?1:-1)*rv.firstElementChild.offsetWidth,behavior:'smooth'})));
+// Re-cloth the site
+$$('[data-cloth]').forEach(b=>b.addEventListener('click',()=>{window.PBset(b.dataset.cloth);const n=$('#clothName');if(n)n.textContent=b.dataset.name;const w=$('#wearing');if(w)w.textContent=b.dataset.name}));
+$$('[data-cloth]').forEach(b=>{if(b.dataset.cloth===window.PBcloth?.[0]){b.setAttribute('aria-pressed',true);const n=$('#clothName');if(n)n.textContent=b.dataset.name}});
+// Header turns solid once the cloth has scrolled away
+const top=$('.top'),hero=$('.stage');if(top&&hero)new IntersectionObserver(e=>top.classList.toggle('clear',e[0].isIntersecting),{rootMargin:'-92px 0px 0px 0px'}).observe(hero);
+// Rail arrows
+$$('[data-rail]').forEach(b=>b.addEventListener('click',()=>$('.rail').scrollBy({left:+b.dataset.rail*$('.rail').clientWidth*.7,behavior:'smooth'})));
 // Enquiry form
 const f=$('#contactForm');
 if(f)f.addEventListener('submit',async e=>{e.preventDefault();const b=$('button',f),n=$('#formNote');if(f._honey.value||b.disabled)return;
