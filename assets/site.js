@@ -8,13 +8,25 @@ burger.addEventListener('click',()=>set(!nav.classList.contains('open')));nav.ad
 // Trip planner: turns two dates into a tape measure of days
 const plan=$('#planner');
 if(plan){
-  const from=$('#arrive'),to=$('#leave'),want=$('#want'),tape=$('#tape'),msg=$('#planMsg'),go=$('#planGo');
+  const from=$('#arrive'),to=$('#leave'),tape=$('#tape'),msg=$('#planMsg'),go=$('#planGo');
   const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
   const read=v=>{const[a,b,c]=v.split('-').map(Number);return new Date(a,b-1,c)};
   const nice=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   const now=new Date();from.min=iso(now);from.value=iso(add(now,1));to.value=iso(add(now,5));
+  const el=plan.elements,bench=$('#bench');let shirts=false;
+  const card=()=>{ // fills in the order card on the homepage
+    const isShirt=el.want.value==='Shirts';
+    if(isShirt!==shirts){shirts=isShirt;$$('.cloth',plan).forEach((l,i)=>{const inp=$('input',l),im=$('img',l),n=String(i+1).padStart(2,'0');inp.dataset.suit??=inp.value;
+      inp.value=isShirt?`Shirt swatch ${i+1}`:inp.dataset.suit;im.src=`/assets/img/${isShirt?'shirt':'suit'}-fabric-${n}-260.webp`;im.alt=inp.value})}
+    $('#lapels').hidden=isShirt;$('#cLapT').hidden=$('#cLap').hidden=$('#cardDraw').hidden=isShirt;
+    const k=$$('.cloth input',plan).findIndex(x=>x.checked)+1;
+    bench.style.backgroundImage=`url(/assets/${isShirt?'shirt':'suit'}-fabric-${String(k).padStart(2,'0')}.webp)`;
+    $('#cWho').textContent=el.who.value.trim()||'Your name';$('#cWant').textContent=el.want.value;$('#cCloth').textContent=el.cloth.value;$('#cLap').textContent=el.lapel.value;
+    $('#cardDraw').replaceChildren($('.lapel:has(:checked) svg',plan).cloneNode(true));
+  };
   const draw=()=>{
+    if(bench)card();
     if(!from.value||!to.value)return;
     to.min=from.value;
     if(to.value<from.value)to.value=from.value;
@@ -27,7 +39,8 @@ if(plan){
       s.textContent=d.toLocaleDateString('en-GB',{weekday:'short'})+' '+d.toLocaleDateString('en-GB',{month:'short'});n.textContent=d.getDate();t.textContent=days===1?'Same day':tag(i);e.append(n,s,t);return e}));
     msg.textContent=days<3?`${days===1?'One day':'Two days'} is tight. Message us before you travel and we’ll tell you honestly what can be finished.`
       :`${days} days in Bangkok. This is an example order of visits; we confirm the real times once we know your cloth and garments.`;
-    go.href=WA+encodeURIComponent(`Hello PBespoke, I'm in Bangkok from ${nice(a)} to ${nice(b)} and I'm interested in: ${want.value}. Can you make it in that time, and what would it cost?`);
+    if(bench){const w=el.who.value.trim(),s=el.want.value==='Shirts';go.href=WA+encodeURIComponent(`Hello PBespoke, here is my order card.\n${w?`Name: ${w}\n`:''}Garment: ${el.want.value}\nCloth: ${el.cloth.value}\n${s?'':`Lapel: ${el.lapel.value}\n`}In Bangkok: ${nice(a)} to ${nice(b)}\nCan you make it in that time, and what would it cost?`)}
+    else go.href=WA+encodeURIComponent(`Hello PBespoke, I'm in Bangkok from ${nice(a)} to ${nice(b)} and I'm interested in: ${el.want.value}. Can you make it in that time, and what would it cost?`);
   };
   plan.addEventListener('input',draw);plan.addEventListener('submit',e=>{e.preventDefault();window.open(go.href,'_blank','noopener')});draw();
 }
