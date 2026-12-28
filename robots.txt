@@ -10,4 +10,14 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+# Allow other AI assistants to read and cite the site.
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://pbespoke.com/sitemap.xml
