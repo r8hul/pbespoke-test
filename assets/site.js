@@ -94,8 +94,7 @@ if(matchMedia('(hover:hover)').matches)st.addEventListener('pointermove',e=>{tx=
 const body=pcs.filter(e=>/^(sleeve|front)/.test(e.dataset.p)),src=(n,k)=>n?`/assets/img/suit-${String(n).padStart(2,'0')}-${k}.webp`:`/assets/img/cut-${k}.webp`;let turn=0;
 const load=async n=>{await Promise.all(body.map(e=>{const i=new Image;i.src=src(n,e.dataset.p);return i.decode()}))};
 $$('.ck button').forEach(b=>{const n=+b.dataset.w,name=b.getAttribute('aria-label').toLowerCase();b.addEventListener('pointerenter',()=>load(n).catch(()=>{}),{once:true});
-b.addEventListener('click',async()=>{const me=++turn;$$('.ck button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ckName').textContent=name;$('#ckGo').textContent=`Ask the price in ${name}`;
-$('#ckGo').href=WA+encodeURIComponent(`Hello PBespoke, what would a jacket or suit cost in ${name}?`);try{await load(n)}catch{return}if(me!==turn)return;body.forEach(e=>{e.src=src(n,e.dataset.p)});cut.style.setProperty('--gl',b.dataset.g)})})}
+b.addEventListener('click',async()=>{const me=++turn;$$('.ck button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ckName').textContent=name;$('#ckTry').href='/try-on/?look=din-'+String(n).padStart(2,'0');try{await load(n)}catch{return}if(me!==turn)return;body.forEach(e=>{e.src=src(n,e.dataset.p)});cut.style.setProperty('--gl',b.dataset.g)})})}
 // Walk into the shop: the window grows until you are through it
 const walk=$('#walk');
 if(walk&&!calm){walk.classList.add('go');const front=$('#front'),inside=$('#inside'),s1=$('#s1'),s2=$('#s2'),stage=$('.stage',walk);
