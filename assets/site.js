@@ -1,5 +1,6 @@
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const SHIRTS=['White poplin','White twill','Pale blue poplin','Blue oxford','Bengal stripe','Fine navy stripe','Pink poplin','Blue gingham','Chambray','Sand linen'];
 const WA='https://wa.me/66950011764?text=';
 // Menu
 const burger=$('.burger'),nav=$('.nav');
@@ -18,7 +19,7 @@ if(plan){
   const card=()=>{ // fills in the order card on the homepage
     const isShirt=el.want.value==='Shirts';
     if(isShirt!==shirts){shirts=isShirt;$$('.cloth',plan).forEach((l,i)=>{const inp=$('input',l),im=$('img',l),n=String(i+1).padStart(2,'0');inp.dataset.suit??=inp.value;
-      inp.value=isShirt?`Shirt swatch ${i+1}`:inp.dataset.suit;im.src=`/assets/img/${isShirt?'shirt':'suit'}-fabric-${n}-260.webp`;im.alt=inp.value})}
+      inp.value=isShirt?SHIRTS[i]:inp.dataset.suit;im.src=`/assets/img/fab-${isShirt?'shirt':'suit'}-${n}.webp`;im.alt=inp.value})}
     $('#lapels').hidden=isShirt;$('#cLapT').hidden=$('#cLap').hidden=$('#cardDraw').hidden=isShirt;
     const k=$$('.cloth input',plan).findIndex(x=>x.checked)+1;
     const cid=`${isShirt?'shirt':'suit'}-${String(k).padStart(2,'0')}`;bench.style.backgroundImage=`url(/assets/img/weave-${cid}.webp)`;
@@ -71,37 +72,30 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.d
 const bandTop=$('[data-hero]'),head=$('.top');
 if(bandTop&&head){const cs=getComputedStyle(bandTop);root.style.setProperty('--hc',cs.getPropertyValue('--pi').trim()||'#fff');root.style.setProperty('--hb',cs.getPropertyValue('--pc').trim()||'#c8131c');
 new IntersectionObserver(e=>head.classList.toggle('clear',e[0].isIntersecting),{rootMargin:'-86px 0px 0px 0px'}).observe(bandTop)}
-// The jacket: cut pieces fly in, get tacked and become one garment; then it can be re-cut in another cloth
+// The jacket: cut pieces come together by themselves in about three seconds; then try it in other cloths
 const cut=$('#cutting');
-if(cut){const st=$('.c-stage',cut),jk=$('#jk'),A=$('#cA'),B=$('#cB'),tack=$('#tack'),pcs=$$('.pc',jk);
+if(cut){const st=$('.c-stage',cut),jk=$('#jk'),tack=$('#tack'),pcs=$$('.pc',jk);
 // x, y in % of the frame, depth, turn, tilt, start and end of its move
-const E={back:[4,34,-160,10,0,.16,.42],form:[0,-9,-120,0,0,.04,.34],shirt:[3,-3,-60,-5,0,.08,.38],frontL:[-15,17,90,-11,24,.16,.5],frontR:[13,23,170,10,-26,.2,.55],sleeveL:[-21,3,150,-20,30,.26,.6],sleeveR:[13,-8,90,18,-34,.3,.64],lapelL:[-15,-13,240,-34,-30,.34,.68],lapelR:[19,-20,220,38,34,.38,.72]};
-const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));let p=1,mx=0,my=0,tx=0,ty=0,on=true,last=-1;
-if(calm)cut.classList.add('done');else{cut.classList.add('go');
+const E={back:[4,30,-160,10,0,.02,.36],form:[0,-8,-120,0,0,0,.3],shirt:[3,-3,-60,-5,0,.04,.36],frontL:[-16,15,90,-12,24,.12,.5],frontR:[14,19,170,11,-26,.16,.55],sleeveL:[-24,2,150,-22,30,.22,.62],sleeveR:[15,-8,90,20,-34,.27,.66],lapelL:[-18,-12,240,-36,-30,.33,.72],lapelR:[17,-17,220,38,34,.38,.77]};
+const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a))),LEN=3000;
+if(calm)cut.classList.add('done');else{cut.classList.add('go');let t0=0,mx=0,my=0,tx=0,ty=0,on=true,built=false;
 const phone=()=>innerWidth<=760||innerWidth<=innerHeight;
+const pose=(p,t)=>{const W=jk.offsetWidth,H=jk.offsetHeight,k=phone()?.7:1,ky=phone()?.5:1;
+for(const e of pcs){const v=E[e.dataset.p],q=cl(p,v[5],v[6]),r=1-q*q*q*(q*(6*q-15)+10),s=t/1000+v[3];
+e.style.transform=r<.0015?'none':`translate3d(${(v[0]*k*r/100*W+Math.sin(s*1.1)*5*r).toFixed(1)}px,${(v[1]*ky*r/100*H+Math.cos(s*1.3)*6*r).toFixed(1)}px,${(v[2]*r).toFixed(1)}px) rotateY(${(v[4]*r).toFixed(2)}deg) rotate(${(v[3]*r).toFixed(2)}deg)`}
+tack.style.opacity=Math.min(cl(p,.66,.72),1-cl(p,.88,1));tack.style.clipPath=`inset(0 0 ${(100-100*cl(p,.66,.86)).toFixed(1)}% 0)`};
 const frame=t=>{if(!on)return;requestAnimationFrame(frame);
-p=cl(-cut.getBoundingClientRect().top,0,cut.offsetHeight-st.offsetHeight);mx+=(tx-mx)*.07;my+=(ty-my)*.07;
-const W=jk.offsetWidth,H=jk.offsetHeight,k=phone()?.8:1,ky=phone()?.45:1,intro=cl(t,0,1300),go=1-Math.pow(1-intro,3);
-for(const e of pcs){const v=E[e.dataset.p],q=cl(p,v[5],v[6]),r=(1-q*q*(3-2*q)),w=r*(.55+.45*go)*(1+.35*(1-go)),s=t/1000+v[3];
-e.style.transform=r<.002?'none':`translate3d(${(v[0]*k*w/100*W+Math.sin(s*.7)*7*r+mx*v[2]*.12*r).toFixed(1)}px,${(v[1]*ky*w/100*H+Math.cos(s*.9)*9*r+my*v[2]*.1*r).toFixed(1)}px,${(v[2]*w).toFixed(1)}px) rotateY(${(v[4]*w).toFixed(2)}deg) rotate(${(v[3]*w).toFixed(2)}deg)`}
-const up=phone()?cl(p,.72,.86):0;jk.style.transform=`translateY(${(-up*.185*innerHeight).toFixed(1)}px) scale(${1-.05*up}) rotateY(${(mx*5).toFixed(2)}deg) rotateX(${(-my*3).toFixed(2)}deg)`;
-tack.style.opacity=Math.min(cl(p,.62,.7),1-cl(p,.76,.84));tack.style.clipPath=`inset(0 0 ${(100-100*cl(p,.62,.74)).toFixed(1)}% 0)`;
-if(p!==last){last=p;const a=1-cl(p,.3,.5),b=cl(p,.78,.9);for(const x of[A,$('#cF')]){x.style.opacity=a;x.style.transform=`translateY(${-50*(1-a)}px)`;x.inert=a<.3}B.style.opacity=b;B.style.visibility=b?'visible':'hidden';cut.classList.toggle('done',p>.74)}};
-new IntersectionObserver(e=>{const w=on;on=e[0].isIntersecting;if(on&&!w)requestAnimationFrame(frame)}).observe(cut);requestAnimationFrame(frame);
+if(!built){const p=t0?cl(t-t0,150,LEN):0;pose(p,t);if(p===1){built=true;cut.classList.add('done')}}
+mx+=(tx-mx)*.06;my+=(ty-my)*.06;jk.style.transform=`rotateY(${(mx*6).toFixed(2)}deg) rotateX(${(-my*3).toFixed(2)}deg)`};
+new IntersectionObserver(e=>{const w=on;on=e[0].isIntersecting;if(on&&!w)requestAnimationFrame(frame)}).observe(cut);pose(0,0);requestAnimationFrame(frame);
+const start=()=>{t0||=performance.now()};Promise.all(pcs.map(i=>i.decode().catch(()=>{}))).then(start);setTimeout(start,3500);
 if(matchMedia('(hover:hover)').matches)st.addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1})}
-// Re-cut: multiply the real cloth over the ivory jacket, then put back cuffs and pocket square
-const base={},keep={sleeveL:[[103,1352],[150,1338],[212,1338],[222,1350],[218,1376],[99,1371]],sleeveR:[[868,1341],[902,1331],[942,1330],[977,1341],[981,1364],[866,1374]],frontR:[[716,616],[785,612],[785,628],[716,631]]};
-const at={};pcs.forEach(e=>{at[e.dataset.p]=[parseFloat(e.style.left)*10.86,parseFloat(e.style.top)*14.48]});
-const load=u=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=u});let turn=0;
-const wear=async n=>{const me=++turn,w=n?await load(`/assets/img/weave-suit-${String(n).padStart(2,'0')}.webp`):null;
-for(const e of pcs){const k=e.dataset.p;if(!/^(sleeve|front)/.test(k))continue;base[k]??=await load(e.src);if(me!==turn)return;const b=base[k];if(!n){e.src=b.src;continue}
-const c=document.createElement('canvas');c.width=b.naturalWidth;c.height=b.naturalHeight;const g=c.getContext('2d');g.drawImage(b,0,0);g.globalCompositeOperation='multiply';const pt=g.createPattern(w,'repeat');pt.setTransform(new DOMMatrix().rotate({sleeveL:7,sleeveR:-7}[k]||0).scale(.55));g.fillStyle=pt;g.fillRect(0,0,c.width,c.height);
-g.globalCompositeOperation='soft-light';g.fillStyle='rgba(255,255,255,.12)';g.fillRect(0,0,c.width,c.height);
-if(keep[k]){g.save();g.globalCompositeOperation='source-over';g.beginPath();keep[k].forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x-at[k][0],y-at[k][1]));g.closePath();g.clip();g.drawImage(b,0,0);g.restore()}
-g.globalCompositeOperation='destination-in';g.drawImage(b,0,0);const bl=await new Promise(y=>c.toBlob(y,'image/webp',.92));if(me!==turn)return;e.src=URL.createObjectURL(bl)}};
-const ask=n=>{$('#ckGo').href=WA+encodeURIComponent(`Hello PBespoke, what would a jacket or suit cost in ${n}?`)};ask('ivory');
-$$('.ck button').forEach(b=>b.addEventListener('click',()=>{$$('.ck button').forEach(x=>x.setAttribute('aria-pressed',x===b));const n=b.getAttribute('aria-label').toLowerCase(),i=b.dataset.l==='1'?'#14100f':'#fff';
-cut.style.setProperty('--sc',b.dataset.c);cut.style.setProperty('--si',i);root.style.setProperty('--hc',i);root.style.setProperty('--hb',b.dataset.c);$('#ckName').textContent=n;ask(n);wear(+b.dataset.w)}))}
+// Each cloth has its own ready-made set of four pieces
+const body=pcs.filter(e=>/^(sleeve|front)/.test(e.dataset.p)),src=(n,k)=>n?`/assets/img/suit-${String(n).padStart(2,'0')}-${k}.webp`:`/assets/img/cut-${k}.webp`;let turn=0;
+const load=async n=>{await Promise.all(body.map(e=>{const i=new Image;i.src=src(n,e.dataset.p);return i.decode()}))};
+$$('.ck button').forEach(b=>{const n=+b.dataset.w,name=b.getAttribute('aria-label').toLowerCase();b.addEventListener('pointerenter',()=>load(n).catch(()=>{}),{once:true});
+b.addEventListener('click',async()=>{const me=++turn;$$('.ck button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ckName').textContent=name;$('#ckGo').textContent=`Ask the price in ${name}`;
+$('#ckGo').href=WA+encodeURIComponent(`Hello PBespoke, what would a jacket or suit cost in ${name}?`);try{await load(n)}catch{return}if(me!==turn)return;body.forEach(e=>{e.src=src(n,e.dataset.p)});cut.style.setProperty('--gl',b.dataset.g)})})}
 // Walk into the shop: the window grows until you are through it
 const walk=$('#walk');
 if(walk&&!calm){walk.classList.add('go');const front=$('#front'),inside=$('#inside'),s1=$('#s1'),s2=$('#s2'),stage=$('.stage',walk);
