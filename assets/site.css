@@ -157,3 +157,5 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 .tw{overflow-x:auto;margin:clamp(30px,4vw,56px) 0}table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.45}caption{text-align:left;font:400 clamp(26px,2.2vw,32px)/1.15 var(--serif);color:var(--navy);padding-bottom:18px}
 th,td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-top:1px solid var(--shirt-deep)}th{font-weight:600;border-top:1px solid var(--brass)}td:first-child{color:var(--navy);font-weight:500}
 @media(max-width:760px){th,td{padding:12px 14px 12px 0;font-size:16px}}
+.set-of{margin-top:clamp(48px,6vw,96px)}.set-of h2{margin-bottom:14px}.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 14px;margin-top:28px}.shots figure{margin:0}.shots img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}.shots figcaption{margin-top:10px;font-size:15px;line-height:1.4;color:var(--grey)}
+@media(max-width:1080px){.shots{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 8px}}
