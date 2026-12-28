@@ -74,7 +74,7 @@ let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
 let last=0,time=8;
 const frame=t=>{requestAnimationFrame(frame);if(!vis||!cur||document.hidden){last=t;return}
  const dt=Math.min(t-last,50);last=t;if(still&&!dirty)return;dirty=false;
- if(!still){time+=dt/1000;if(dt>30&&q>.7){if(++slow>30){q*=.8;slow=0;size()}}else slow=Math.max(0,slow-1);step();if(dt>12)step();upH()}
+ if(!still){time+=dt/1000;if(dt>42&&q>.7){if(++slow>30){q*=.8;slow=0;size()}}else slow=Math.max(0,slow-1);step();if(dt>12)step();upH()}
  if(mix<1){mix=Math.min(1,mix+dt/1100);if(mix===1)cur=next}
  gl.viewport(0,0,cv.width,cv.height);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,cur.t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,next.t);
  const k=cur.k.map((x,i)=>x+(next.k[i]-x)*mix);
