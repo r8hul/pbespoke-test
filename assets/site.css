@@ -195,5 +195,7 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 .jk-box{width:min(86vw,36svh);bottom:24.5svh}.c-a .lead span{display:none}.glow{background:radial-gradient(62vw 34svh at 50% 52%,var(--gl,#5a4d4a),transparent 100%)}
 .c-b,.cutting.go .c-b{width:auto;max-width:640px;bottom:20px;right:var(--gut)}.ck-t{margin-bottom:10px;font-size:16px}.ck{gap:9px;margin-bottom:16px;padding-right:72px}.ck-ask{display:none}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){.c-a{top:110px}}
-@media(max-width:360px){.ck{gap:7px}}@media(max-width:760px) and (max-height:700px){.jk-box{width:29svh;bottom:29svh}}
-.cutting:not(.go) .c-stage{height:100svh;display:block;padding:0}.cutting:not(.go) .c-stage>*{position:absolute}
+@media(max-width:360px){.ck{gap:7px}}@media(max-width:760px) and (max-height:700px){.jk-box{width:26.5svh;bottom:204px}.cutting h1{font-size:min(14vw,8.6svh)}}@media(max-width:760px) and (max-height:600px){.jk-box{width:22svh}}
+@media(min-width:761px) and (min-aspect-ratio:1001/1000){.cutting .c-stage.c-stage{height:auto;min-height:100svh;display:grid;grid-template-rows:auto 1fr;row-gap:clamp(14px,2.6svh,34px);padding:clamp(92px,13.5svh,150px) max(var(--gut),calc((100vw - 1680px)/2 + var(--gut))) clamp(20px,4svh,56px)}
+.cutting .c-stage>.c-a,.cutting .c-stage>.c-b.c-b{position:relative;inset:auto;grid-column:1}.cutting .c-stage>.c-a{width:min(50vw,860px)}.cutting .c-stage>.c-b.c-b{align-self:end;width:min(38vw,470px)}
+.cutting h1{font-size:min(8.4vw,14.6svh);margin-bottom:clamp(10px,2.2svh,26px)}.c-a .lead{font-size:clamp(16px,2.5svh,21px);line-height:1.42;max-width:44ch}.ck-t{margin-bottom:clamp(8px,1.5svh,14px)}.ck{max-width:min(470px,52svh);gap:clamp(8px,1.4svh,12px);margin-bottom:clamp(14px,2.6svh,26px)}}
