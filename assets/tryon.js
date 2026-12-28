@@ -5,16 +5,16 @@ const stage=$('#toStage'),cv=$('#toCv'),x=cv.getContext('2d'),msg=$('#toMsg'),vi
 let look=LOOKS[0],mode='rest',photo=null,lm=null,off=[0,0],pose=null,ready=null,raf=0,busy=false,held=0,up=false,stream=null,gain=[1,1,1],dirty=true;
 /* ---------- drawing the cloth ---------- */
 const gc=document.createElement('canvas'),opt={alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true},gl2=gc.getContext('webgl2',opt),gl=gl2||gc.getContext('webgl',opt);
-if(!gl){msg.textContent='This browser can’t draw the jackets. Please try a newer phone or computer.';return}
-const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
+const NX=14,NY=26,idx=[];for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i;idx.push(a,a+1,a+NX+1,a+1,a+NX+2,a+NX+1)}
+let uS,uO,uG,uD;if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p,t;uniform vec2 s,o;varying vec2 v;void main(){v=t;vec2 q=(p+o)/s*2.-1.;gl_Position=vec4(q.x,-q.y,0,1);}'));
 gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 v;uniform sampler2D i;uniform vec3 g;uniform float d;void main(){vec4 c=texture2D(i,v);gl_FragColor=d>0.?vec4(0,0,0,c.a*d):vec4(min(c.rgb*g,vec3(c.a)),c.a);}'));
-gl.linkProgram(pr);gl.useProgram(pr);const U=n=>gl.getUniformLocation(pr,n),uS=U('s'),uO=U('o'),uG=U('g'),uD=U('d'),aP=gl.getAttribLocation(pr,'p'),aT=gl.getAttribLocation(pr,'t');
-const NX=14,NY=26,idx=[];for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i;idx.push(a,a+1,a+NX+1,a+1,a+NX+2,a+NX+1)}
+gl.linkProgram(pr);gl.useProgram(pr);const U=n=>gl.getUniformLocation(pr,n);uS=U('s');uO=U('o');uG=U('g');uD=U('d');const aP=gl.getAttribLocation(pr,'p'),aT=gl.getAttribLocation(pr,'t');
 gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
 const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aT);gl.vertexAttribPointer(aP,2,gl.FLOAT,false,16,0);gl.vertexAttribPointer(aT,2,gl.FLOAT,false,16,8);
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-const tex={},load=id=>tex[id]||=(async()=>{const im=new Image;im.src=`/assets/tryon/${id}.webp?v=1`;await im.decode();const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);if(gl2)gl.generateMipmap(gl.TEXTURE_2D);
+}
+const tex={},load=id=>tex[id]||=(async()=>{const im=new Image;im.src=`/assets/tryon/${id}.webp?v=1`;await im.decode();if(!gl)return tex[id].t=im;const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);if(gl2)gl.generateMipmap(gl.TEXTURE_2D);
 for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl2?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return tex[id].t=t})();
 const sm=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)},mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],len=a=>Math.hypot(a[0],a[1])||1,un=a=>{const l=len(a);return[a[0]/l,a[1]/l]};
 // q holds the person's joints in canvas pixels, image-left first
@@ -66,6 +66,7 @@ return true}
 /* the jacket on its own, before there is a picture */
 function rest(){const r=stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d),H=Math.round(r.height*d);if(!W)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}else x.clearRect(0,0,W,H);
 const g=G[look.id],p=g.p,s=Math.min(H*.84/(p.hem[1]-p.neck[1]+50),W*.9/(p.sR[0]-p.sL[0]+190)),D_=(p.sR[0]-p.sL[0])*s/1.31,cy=H*.5-(p.hem[1]-p.neck[1])*s*.5+(p.sL[1]-p.neck[1])*s+H*.015,cx=W/2;gain=[1,1,1];
+if(!gl){const im=tex[look.id]?.t;if(im)for(const k of'blr'){const[a,b,w,h,ox,oy]=g[k];x.drawImage(im,a,b,w,h,cx+(ox-(p.sL[0]+p.sR[0])/2)*s,cy-D_*.13+(oy-(p.sL[1]+p.sR[1])/2)*s,w*s,h*s)}return}
 const map=v=>[cx+(v[0]-(p.sL[0]+p.sR[0])/2)*s,cy+(v[1]-(p.sL[1]+p.sR[1])/2)*s-D_*.13],w=+fit.value;const o=off;off=[0,0];
 jacket({sL:[cx-D_/2/w,cy],sR:[cx+D_/2/w,cy],eL:map(p.eL),eR:map(p.eR),wL:map(p.wL),wR:map(p.wR),hip:null,rest:1},W,H,false);off=o;x.drawImage(gc,0,0)}
 function paint(){if(mode==='photo'&&photo){if(cv.width!==photo.width||cv.height!==photo.height){cv.width=photo.width;cv.height=photo.height}person(photo,cv.width,cv.height)}else if(mode==='rest')rest()}
@@ -75,11 +76,12 @@ const tracker=()=>ready||=(async()=>{say('Getting the fitting room ready. The fi
 pose=new window.Pose({locateFile:f=>'/assets/pose/'+f});pose.setOptions({modelComplexity:innerWidth>760?1:0,smoothLandmarks:true,enableSegmentation:true,smoothSegmentation:true,minDetectionConfidence:.5,minTrackingConfidence:.5});pose.onResults(r=>{lm=r.poseLandmarks||null;hasMask=!!r.segmentationMask;if(hasMask){const m=r.segmentationMask,W=Math.min(640,m.width),H=Math.round(m.height*W/m.width);if(mk.width!==W||mk.height!==H){mk.width=W;mk.height=H}mx.globalCompositeOperation='copy';mx.drawImage(m,0,0,W,H)}});await pose.initialize();up=true})().catch(e=>{ready=null;throw e});
 const show=m=>{mode=m;stage.dataset.mode=m;document.body.classList.toggle('to-on',m!=='rest')};
 function stop(){cancelAnimationFrame(raf);raf=0;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}vid.srcObject=null}
-async function usePhoto(file){stop();off=[0,0];try{const u=URL.createObjectURL(file),im=new Image;im.src=u;await im.decode();const s=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);photo=c}catch{say('That file didn’t open. Please try a JPG or PNG photo.');return}
+const noGl=()=>{if(gl)return false;say('This browser can’t place the jacket on a picture. Please open this page on your phone, or in Chrome or Safari.');return true};
+async function usePhoto(file){if(noGl())return;stop();off=[0,0];try{const u=URL.createObjectURL(file),im=new Image;im.src=u;await im.decode();const s=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);photo=c}catch{say('That file didn’t open. Please try a JPG or PNG photo.');return}
 lm=null;show('photo');paint();try{await tracker();say('Measuring your shoulders…');pose.reset();await pose.send({image:photo});await pose.send({image:photo})}catch{say('The fitting room didn’t load. Check your connection and try again.');return}
 if(!lm||!ok(11,.3)||!ok(12,.3)){say('We couldn’t find your shoulders. Try a photo facing the camera, from the waist or knees up.');return}
 light(photo);await load(look.id);paint();say('');ask()}
-async function useCam(){if(!navigator.mediaDevices?.getUserMedia){say('This browser has no camera access. Choose a photo instead.');return}
+async function useCam(){if(noGl())return;if(!navigator.mediaDevices?.getUserMedia){say('This browser has no camera access. Choose a photo instead.');return}
 try{stop();stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}}})}catch{say('The camera is blocked. Allow it in your browser, or choose a photo instead.');return}
 vid.srcObject=stream;await vid.play();if(up)pose.reset();off=[0,0];lm=null;show('cam');try{const r=tracker();raf=requestAnimationFrame(tick);await r}catch{say('The fitting room didn’t load. Check your connection and try again.');return}
 say('Step back until we can see your waist.');ask()}
