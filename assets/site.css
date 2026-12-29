@@ -229,3 +229,11 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 .form.form input:hover,.form.form select:hover,.form.form textarea:hover{border-color:#fff}.form.form :is(input,select,textarea):focus-visible{outline:0;border-bottom-color:#fbbe1f;box-shadow:0 1px 0 #fbbe1f}.form.form input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:0 0 0 60px #171314 inset;caret-color:#fff}.form.form .btn{margin-top:4px}
 .write.write{padding-block:clamp(44px,7vh,76px)}.write .split{align-items:center}
 @media(max-width:760px){.write.write{padding-block:38px}.write .split{gap:20px}.write h2{margin-bottom:8px}.write .lead{margin:0;font-size:16px}.form.form.form{gap:16px 20px}.form.form .btn{padding-block:13px;min-height:0}}
+.langs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:34px 0 0;font-size:15px}.lg-go{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}.lg-ph{margin:0 0 50px}.lg-ph img{width:100%;height:auto;max-height:560px;object-fit:cover}
+:is(html:lang(zh),html:lang(ja),html:lang(th)) :is(h1,h2,h3){letter-spacing:0;font-stretch:100%;font-weight:700}
+:is(html:lang(zh),html:lang(ja)) .hero-c h1{font-size:clamp(36px,5vw,84px);line-height:1.2;max-width:14em;word-break:auto-phrase;text-wrap:balance}
+html:lang(zh) .hero-c h1{word-break:keep-all}
+html:lang(ja) td:first-child,html:lang(zh) td:first-child{white-space:nowrap}
+html:lang(th) .hero-c h1{font-size:clamp(36px,5vw,84px);line-height:1.35;max-width:14em}
+:is(html:lang(de),html:lang(fr)) .hero-c h1{font-size:clamp(38px,6vw,104px);max-width:14ch;line-height:.98}
+:is(html:lang(zh),html:lang(ja),html:lang(th)) body{line-height:1.75}
