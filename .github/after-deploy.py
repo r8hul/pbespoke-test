@@ -38,7 +38,12 @@ for v in ('http://pbespoke.com/', 'http://www.pbespoke.com/', 'https://www.pbesp
 print('key file', get(U + KEY + '.txt')[2].strip() == KEY)
 day = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).date().isoformat()
 new = [u for u, d in rows if d == day]
+moved = ['pricing', 'shirts', 'pants', 'vests', 'suits-tuxedos', 'about-us', 'faq']
+for m in moved:
+    s, _h, t = get(U + m + '/')
+    print('moved', m, s, re.search(r'url=([^"]*)', t).group(1) if s == 200 else '')
 if new:
+    new += [U + m + x for m in moved for x in ('', '/')]
     q = urllib.request.Request('https://api.indexnow.org/indexnow', method='POST', headers={'Content-Type': 'application/json; charset=utf-8'},
         data=json.dumps({'host': 'pbespoke.com', 'key': KEY, 'keyLocation': U + KEY + '.txt', 'urlList': new}).encode())
     try:
