@@ -241,3 +241,14 @@ html:lang(th) .hero-c h1{font-size:clamp(36px,5vw,84px);line-height:1.35;max-wid
 .top .lang{position:relative;border:0;margin:0;padding:0}.top .lang summary,.top .lang[open] summary{color:inherit;border:0}.top .lang summary::after,.top .lang summary::before{content:none}.lang summary{list-style:none;display:flex;align-items:center;gap:7px;min-height:46px;min-width:46px;padding:0 4px;cursor:pointer;font-size:16px;font-weight:560;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary svg{width:21px;height:21px;flex:none}
 .lang ul{position:absolute;right:0;top:calc(100% + 8px);z-index:30;list-style:none;margin:0;padding:8px 0;min-width:176px;background:#fff;color:#14100f}.lang li a{display:block;padding:12px 20px;font-size:17px;font-weight:500;text-decoration:none;color:inherit}.lang li a:hover{background:#efeceb}.lang li a[aria-current]{font-weight:700;box-shadow:inset 4px 0 0 #6d1219}
 @media(max-width:760px){.side{gap:12px}.lang li a{padding:14px 20px}}
+/* The home page in other languages: headline sizes and line spacing for each script */
+:is(html:lang(zh),html:lang(ja),html:lang(th)) .cutting h1{max-width:none;letter-spacing:0;font-stretch:100%;text-wrap:nowrap;white-space:nowrap}
+html:lang(zh) .cutting h1{line-height:1.14;font-size:min(8vw,14svh)}html:lang(ja) .cutting h1{line-height:1.14;font-size:min(6.8vw,11.5svh)}html:lang(th) .cutting h1{line-height:1.32;font-size:min(7vw,12svh)}
+:is(html:lang(de),html:lang(fr)) .cutting h1{max-width:none;white-space:nowrap}html:lang(de) .cutting h1{font-size:min(7.2vw,14.6svh)}html:lang(fr) .cutting h1{font-size:min(7vw,12.6svh)}
+:is(html:lang(zh),html:lang(ja)) :is(h2,h3),:is(html:lang(zh),html:lang(ja)) :is(.tryband,.film .film-txt,.s1,.s2) h2{line-height:1.2;letter-spacing:0;word-break:auto-phrase}
+html:lang(th) :is(h2,h3),html:lang(th) :is(.tryband,.film .film-txt,.s1,.s2) h2{line-height:1.38;letter-spacing:0}
+html:not(:lang(en)) :is(.s1,.s2) h2{max-width:14ch;font-size:clamp(32px,min(5vw,9.5vh),84px)}
+html:not(:lang(en)) .film-txt h2{max-width:none}
+html:not(:lang(en)) .pan h3{font-size:clamp(30px,3.6vw,62px)}
+.stay{padding-block:clamp(40px,5vw,80px) 0}
+@media(max-width:760px),(max-aspect-ratio:1/1){html:lang(zh) .cutting h1{font-size:min(15vw,8svh)}html:lang(ja) .cutting h1{font-size:min(12vw,6.4svh)}html:lang(th) .cutting h1{font-size:min(12.6vw,7svh)}html:lang(de) .cutting h1{font-size:min(12.4vw,8.4svh)}html:lang(fr) .cutting h1{font-size:min(12.2vw,7.2svh)}}
