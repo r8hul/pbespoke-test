@@ -40,3 +40,13 @@ jobs:
         uses: actions/deploy-pages@v4
 
 # Fresh deployment trigger after removing the custom domain to refresh the project Pages site.
+
+  after:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every page and notify IndexNow
+        run: python3 .github/after-deploy.py
